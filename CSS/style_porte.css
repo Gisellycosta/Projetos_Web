@@ -8,8 +8,8 @@
 
 body {
     font-family: 'Segoe UI', Arial, sans-serif;
-    background-color: #F5F0E8;
-    color: #514638;
+    background: linear-gradient(135deg, #211333, #302044, #211333);
+    color: #FFFFFF;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -17,108 +17,131 @@ body {
 
 /* CABEÇALHO */
 header {
-    background-color: #E8DDCC;
-    padding: 35px 20px;
+    background: rgba(57, 36, 82, 0.85);
+    padding: 45px 20px;
     text-align: center;
-    border-bottom: 2px solid #D6C5AD;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
 }
 
 header h1 {
-    font-size: 50px;
-    font-family: Georgia;
-    color: #5B4938;
-    letter-spacing: 1px;
+    font-size: 42px;
+    font-family: Georgia, serif;
+    color: #E9DDFC;
+    letter-spacing: 2px;
+    text-shadow: 0 3px 15px rgba(167,139,250,0.3);
 }
 
 /* CONTEÚDO PRINCIPAL */
 main {
     flex: 1;
-    max-width: 1000px;
+    max-width: 1100px;
     width: 90%;
-    margin: 50px auto;
+    margin: 65px auto;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 35px;
     align-items: center;
+}
+
+/* CARDS DOS PROJETOS */
+.projeto {
+    background: linear-gradient(145deg, #FFFFFF, #F0E9FA);
+    padding: 30px 20px;
+    border-radius: 22px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.5);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    transition: all 0.35s ease;
+}
+
+.projeto:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(167,139,250,0.25);
+    border-color: #A78BFA;
 }
 
 /* TÍTULOS DOS PROJETOS */
-main h3 {
-    display: none;
+.projeto h3 {
+    display: block;
+    margin-bottom: 22px;
+    color: #392452;
+    font-size: 20px;
+    font-weight: 600;
 }
 
-/* LINKS DOS PROJETOS */
-main a {
-    background-color: #FFFDF9;
-    padding: 25px;
-    border-radius: 18px;
-    border: 1px solid #E3D5C2;
-    text-decoration: none;
+/* LINKS */
+.projeto a {
     display: flex;
     justify-content: center;
     align-items: center;
-    box-shadow: 0 5px 15px rgba(91, 73, 56, 0.08);
-    transition: 0.3s ease;
+    padding: 0;
+    border: none;
+    text-decoration: none;
+    box-shadow: none;
+    background: transparent;
 }
 
 /* IMAGENS */
-main img {
-    width: 150px;
+.projeto img {
+    width: 160px;
     height: 200px;
     object-fit: contain;
-    border-radius: 10px;
+    border-radius: 12px;
+    transition: transform 0.35s ease;
 }
 
-/* EFEITO AO PASSAR O MOUSE */
-main a:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 10px 22px rgba(91, 73, 56, 0.15);
-    border-color: #BCA58A;
+.projeto:hover img {
+    transform: scale(1.06);
 }
 
 /* RODAPÉ */
 footer {
-    background-color: #E8DDCC;
-    color: #6B5947;
+    background: #392452;
+    color: #E9DDFC;
     text-align: center;
-    padding: 22px;
+    padding: 25px 15px;
     margin-top: auto;
-    border-top: 1px solid #D6C5AD;
+    border-top: 1px solid rgba(255,255,255,0.12);
 }
 
 footer p {
     font-size: 14px;
+    letter-spacing: 0.5px;
 }
 
 /* RESPONSIVIDADE */
 @media (max-width: 600px) {
+
+    header {
+        padding: 30px 15px;
+    }
+
     header h1 {
-        font-size: 24px;
+        font-size: 27px;
     }
 
     main {
         grid-template-columns: 1fr;
-        margin: 30px auto;
+        width: 88%;
+        margin: 35px auto;
+        gap: 25px;
     }
-}
-.projeto {
-    background-color: #FFFDF9;
-    padding: 25px;
-    border-radius: 18px;
-    text-align: center;
-    border: 1px solid #E3D5C2;
-    box-shadow: 0 5px 15px rgba(91, 73, 56, 0.08);
-}
 
-.projeto h3 {
-    display: block;
-    margin-bottom: 20px;
-    color: #6B5947;
-    font-size: 19px;
-}
+    .projeto {
+        padding: 25px 15px;
+    }
 
-.projeto a {
-    box-shadow: none;
-    border: none;
-    padding: 0;
+    .projeto img {
+        width: 145px;
+        height: 180px;
+    }
+
+    .projeto h3 {
+        font-size: 18px;
+    }
+
+    footer p {
+        font-size: 12px;
+    }
 }
